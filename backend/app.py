@@ -7,6 +7,9 @@ from email.parser import Parser
 from email.policy import default
 from email.utils import parseaddr
 
+# Force TensorFlow to use CPU instead of attempting GPU initialization.
+os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+
 import tensorflow as tf
 
 # Limit TensorFlow CPU usage for Render's free instance.
@@ -51,7 +54,7 @@ if not os.path.exists(MODEL_PATH):
         f"Model file not found: {MODEL_PATH}"
     )
 
-model = tf.keras.models.load_model(MODEL_PATH)
+model = tf.keras.models.load_model(MODEL_PATH, compile=False)
 
 print("BiLSTM model loaded successfully!")
 
@@ -2278,6 +2281,9 @@ if __name__ == "__main__":
 
         port=5000,
 
-        debug=True
+        debug=False
 
     )
+
+
+
