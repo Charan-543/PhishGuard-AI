@@ -1,4 +1,5 @@
-import os
+﻿import os
+import time
 import re
 import ipaddress
 from urllib.parse import urlparse, unquote
@@ -1152,10 +1153,14 @@ def calculate_final_security_verdict(
 
 def perform_email_analysis(email_text):
 
+    analysis_started = time.perf_counter()
+    print('[ANALYSIS] Email analysis started.', flush=True)
+
     # --------------------------------------
     # BI-LSTM MODEL PREDICTION
     # --------------------------------------
 
+    stage_started = time.perf_counter()
     model_output = model(
         tf.constant([email_text], dtype=tf.string),
         training=False
@@ -1164,6 +1169,8 @@ def perform_email_analysis(email_text):
     prediction = float(
         model_output.numpy().reshape(-1)[0]
     )
+
+    print(f'[ANALYSIS] BiLSTM prediction completed in {time.perf_counter() - stage_started:.2f} seconds.', flush=True)
 
     if not 0 <= prediction <= 1:
 
@@ -1187,14 +1194,18 @@ def perform_email_analysis(email_text):
     # PSYCHOLOGICAL ANALYSIS
     # --------------------------------------
 
+    stage_started = time.perf_counter()
     psychological = analyze_psychological_manipulation(
         email_text
     )
+
+    print(f'[ANALYSIS] Psychological analysis: {time.perf_counter() - stage_started:.2f} seconds.', flush=True)
 
     # --------------------------------------
     # SUSPICIOUS PHRASE ANALYSIS
     # --------------------------------------
 
+    stage_started = time.perf_counter()
     suspicious_details = analyze_suspicious_phrases(
         email_text
     )
@@ -1204,24 +1215,32 @@ def perform_email_analysis(email_text):
         for item in suspicious_details
     ]
 
+    print(f'[ANALYSIS] Suspicious phrase analysis: {time.perf_counter() - stage_started:.2f} seconds.', flush=True)
+
     # --------------------------------------
     # MESSAGE INTELLIGENCE
+    stage_started = time.perf_counter()
     # --------------------------------------
 
     intelligence = analyze_message_intelligence(
         email_text
     )
 
+    print(f'[ANALYSIS] Message intelligence: {time.perf_counter() - stage_started:.2f} seconds.', flush=True)
+
     # --------------------------------------
     # THREAT CATEGORY ANALYSIS
     # --------------------------------------
 
+    stage_started = time.perf_counter()
     threat_categories = classify_threat_categories(
         email_text,
         psychological,
         intelligence,
         suspicious_phrases
     )
+
+    print(f"[ANALYSIS] Threat category analysis: {time.perf_counter() - stage_started:.2f} seconds.", flush=True)
 
     # --------------------------------------
     # URGENCY LABEL
@@ -1246,6 +1265,7 @@ def perform_email_analysis(email_text):
     # RISK ASSESSMENT
     # --------------------------------------
 
+    stage_started = time.perf_counter()
     risk = calculate_threat_risk(
         prediction,
         suspicious_phrases,
@@ -1254,10 +1274,13 @@ def perform_email_analysis(email_text):
         threat_categories
     )
 
+    print(f"[ANALYSIS] Risk assessment: {time.perf_counter() - stage_started:.2f} seconds.", flush=True)
+
     # --------------------------------------
     # FINAL SECURITY VERDICT
     # --------------------------------------
 
+    stage_started = time.perf_counter()
     final_verdict = calculate_final_security_verdict(
         phishing_label,
         risk,
@@ -1265,6 +1288,8 @@ def perform_email_analysis(email_text):
         intelligence,
         suspicious_phrases
     )
+
+    print(f"[ANALYSIS] Final verdict: {time.perf_counter() - stage_started:.2f} seconds.", flush=True)
 
 
     # --------------------------------------
@@ -1292,6 +1317,7 @@ def perform_email_analysis(email_text):
     # FINAL RESULT
     # --------------------------------------
 
+    print(f"[ANALYSIS] Total analysis completed in {time.perf_counter() - analysis_started:.2f} seconds.", flush=True)
     return {
 
         # EXISTING FRONTEND FIELDS
