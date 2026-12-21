@@ -1,7 +1,10 @@
 /*
  * PhishGuard AI - Backend API Configuration
- * Production backend hosted on Render.
+ * Automatically selects local or production backend.
  */
 
-window.PHISHGUARD_API_BASE =
-    window.PHISHGUARD_API_BASE || "https://phishguard-ai-kba0.onrender.com";
+const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
+window.PHISHGUARD_API_BASE = isLocal
+    ? "http://127.0.0.1:5000"
+    : "https://phishguard-ai-production-861c2329.up.railway.app";
