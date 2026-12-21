@@ -1,4 +1,4 @@
-﻿import os
+import os
 import time
 import re
 import ipaddress
@@ -1164,15 +1164,19 @@ def perform_email_analysis(email_text):
     # --------------------------------------
 
     stage_started = time.perf_counter()
-    model_output = model(
-        tf.constant([email_text], dtype=tf.string),
-        training=False
-    )
 
-    prediction = float(
-        model_output.numpy().reshape(-1)[0]
-    )
+    print('[ANALYSIS] Creating TensorFlow input...', flush=True)
+    input_tensor = tf.constant([email_text], dtype=tf.string)
+    print('[ANALYSIS] TensorFlow input created.', flush=True)
 
+    print('[ANALYSIS] Starting BiLSTM model execution...', flush=True)
+    model_output = model(input_tensor, training=False)
+    print('[ANALYSIS] BiLSTM model execution returned.', flush=True)
+
+    print('[ANALYSIS] Converting model output...', flush=True)
+    prediction = float(model_output.numpy().reshape(-1)[0])
+
+    print('[ANALYSIS] Model output converted.', flush=True)
     print(f'[ANALYSIS] BiLSTM prediction completed in {time.perf_counter() - stage_started:.2f} seconds.', flush=True)
 
     if not 0 <= prediction <= 1:
