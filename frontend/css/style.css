@@ -4183,3 +4183,472 @@ footer {
         padding: 15px !important;
     }
 }
+
+
+/* =====================================================
+   PHISHGUARD RESPONSIVE IMPROVEMENTS - DECEMBER 2026
+   Existing desktop design and features preserved.
+===================================================== */
+
+/* TABLET AND SMALL LAPTOP */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        gap: 14px;
+        padding: 16px 4%;
+    }
+
+    .navbar-top {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .navbar-brand {
+        min-width: 0;
+    }
+
+    .navbar-tools {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        margin-left: auto;
+        gap: 10px;
+    }
+
+    .navbar .navbar-nav {
+        display: flex !important;
+        width: 100%;
+        grid-column: auto;
+        grid-row: auto;
+        grid-template-columns: none;
+        grid-template-rows: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px 12px;
+    }
+
+    .hero {
+        min-height: auto;
+        gap: 40px;
+    }
+
+    .hero-content {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .hero-visual {
+        flex-shrink: 1;
+        max-width: 100%;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .analyzer-section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .dashboard-activity-card {
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+}
+
+
+/* MOBILE AND TABLET */
+
+@media (max-width: 700px) {
+
+    .hero {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        min-height: auto;
+        padding: 65px 6% 55px;
+        gap: 32px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 7vw, 44px);
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+
+    .hero-content > p {
+        max-width: 100%;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .hero-stats {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 22px 30px;
+        margin-top: 38px;
+    }
+
+    .hero-visual {
+        width: min(300px, 75vw);
+        height: min(300px, 75vw);
+    }
+
+    .shield {
+        width: 74%;
+        height: 80%;
+    }
+
+    .shield-icon {
+        font-size: clamp(55px, 12vw, 75px);
+    }
+
+    .navbar .navbar-nav > a,
+    .navbar .nav-dropdown-toggle {
+        font-size: 12px;
+        padding: 9px 11px;
+    }
+
+    .features-section,
+    .analyzer-section {
+        padding: 55px 5%;
+    }
+
+    .dashboard-section {
+        padding: 50px 5%;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .feature-card {
+        min-width: 0;
+        padding: 24px 17px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .dashboard-card {
+        min-width: 0;
+        padding: 20px 14px;
+    }
+
+    .analyzer-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 22px 18px;
+    }
+
+    .analyzer-card textarea,
+    .analyzer-card input[type="text"] {
+        max-width: 100%;
+        font-size: 14px;
+    }
+
+    .academic-project {
+        padding: 40px 5%;
+    }
+
+    .academic-card {
+        padding: 28px 20px;
+    }
+
+    .history-filters {
+        gap: 8px;
+    }
+
+    .dashboard-activity-card {
+        padding: 20px;
+    }
+
+    .auth-modal {
+        padding: 16px;
+        overflow-y: auto;
+    }
+
+    .auth-modal-card {
+        max-width: 100%;
+        margin: auto;
+    }
+
+}
+
+
+/* SMALL MOBILE PHONES */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 13px 4%;
+        gap: 12px;
+    }
+
+    .navbar-top {
+        gap: 10px;
+    }
+
+    .navbar-tools {
+        gap: 7px;
+    }
+
+    .navbar .navbar-nav {
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .navbar .navbar-nav > a,
+    .navbar .nav-dropdown-toggle {
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 50px 5% 45px;
+        gap: 25px;
+    }
+
+    .hero h1 {
+        font-size: clamp(29px, 8vw, 36px);
+    }
+
+    .badge {
+        max-width: 100%;
+        font-size: 9px;
+        padding: 8px 11px;
+        letter-spacing: 0.5px;
+    }
+
+    .hero-stats {
+        gap: 18px;
+        margin-top: 30px;
+    }
+
+    .hero-stats > div {
+        min-width: 75px;
+    }
+
+    .hero-visual {
+        width: min(260px, 72vw);
+        height: min(260px, 72vw);
+    }
+
+    .features-grid,
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feature-card {
+        padding: 24px 20px;
+    }
+
+    .dashboard-card {
+        min-height: 150px;
+    }
+
+    .analyzer-section,
+    .features-section,
+    .dashboard-section {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .analyzer-card {
+        padding: 19px 14px;
+        border-radius: 15px;
+    }
+
+    .analyzer-card textarea {
+        padding: 14px;
+    }
+
+    .academic-card {
+        padding: 25px 16px;
+    }
+
+    .auth-modal-card {
+        padding: 24px 18px;
+    }
+
+    .phish-chat-panel {
+        width: calc(100vw - 20px);
+        max-width: calc(100vw - 20px);
+        right: 10px;
+    }
+
+}
+
+
+/* PREVENT CONTENT FROM EXCEEDING ITS CONTAINER */
+
+@media (max-width: 700px) {
+
+    .hero-content,
+    .features-grid,
+    .dashboard-grid,
+    .analyzer-card,
+    .academic-card {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .feature-card,
+    .dashboard-card {
+        overflow-wrap: anywhere;
+    }
+
+    .analyzer-card button,
+    .analyzer-card input,
+    .analyzer-card textarea {
+        max-width: 100%;
+    }
+
+}
+
+/* ==========================================
+   PHISHGUARD AI - MOBILE HAMBURGER NAVIGATION
+   ========================================== */
+
+.mobile-nav-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid rgba(100, 150, 255, 0.35);
+    border-radius: 10px;
+    background: rgba(30, 50, 90, 0.35);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.mobile-nav-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin: 5px 0;
+    border-radius: 5px;
+    background: currentColor;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+@media screen and (max-width: 650px) {
+
+    .navbar .navbar-top {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        gap: 8px !important;
+    }
+
+    .navbar .navbar-brand {
+        flex-shrink: 1 !important;
+        min-width: 0 !important;
+    }
+
+    .navbar .navbar-tools {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 8px !important;
+        min-width: 0 !important;
+    }
+
+    .navbar .status {
+        display: none !important;
+    }
+
+    .navbar .auth-actions {
+        display: flex !important;
+        gap: 5px !important;
+    }
+
+    .navbar .auth-nav-btn {
+        padding: 8px 10px !important;
+        font-size: 12px !important;
+    }
+
+    .mobile-nav-toggle {
+        display: block !important;
+        color: inherit;
+    }
+
+    .mobile-nav-toggle.is-active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobile-nav-toggle.is-active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-nav-toggle.is-active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .navbar .navbar-nav {
+        display: none !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 4px !important;
+        padding: 12px !important;
+        margin-top: 12px !important;
+        border-radius: 12px !important;
+    }
+
+    .navbar .navbar-nav.is-open {
+        display: flex !important;
+    }
+
+    .navbar .navbar-nav > a,
+    .navbar .nav-dropdown-toggle {
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        min-height: 42px !important;
+        padding: 10px 14px !important;
+        text-align: left !important;
+    }
+
+    .navbar .nav-dropdown {
+        width: 100% !important;
+    }
+
+    .navbar .nav-dropdown-menu {
+        position: static !important;
+        width: 100% !important;
+        box-shadow: none !important;
+    }
+}
+

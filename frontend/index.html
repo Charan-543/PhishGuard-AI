@@ -19,7 +19,17 @@
                 <span class="brand-name">PhishGuard <span>AI</span></span>
             </a>
 
-            <div class="navbar-tools">
+            <button type="button"
+    class="mobile-nav-toggle"
+    id="mobileNavToggle"
+    aria-label="Open navigation menu"
+    aria-controls="mobileNavMenu"
+    aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+<div class="navbar-tools">
                 <div class="status">
                     <span class="status-dot"></span>
                     <span>AI Security System</span>
@@ -56,7 +66,7 @@
             </div>
         </div>
 
-        <nav class="navbar-nav" aria-label="Main navigation">
+        <nav class="navbar-nav" id="mobileNavMenu" aria-label="Main navigation">
             <a href="#home">Home</a>
             <a href="#dashboard">Dashboard</a>
             <a href="#scan-history">Scan History</a>
@@ -818,6 +828,7 @@
 <script src="js/script.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/chat.js"></script>
+<script src="js/mobile-nav.js"></script>
 
 </body>
 </html>
