@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard AI | Email & URL Security Analyzer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+        <div class="navbar-top">
+            <a href="#home" class="navbar-brand">
+                <span class="brand-shield">&#128737;</span>
+                <span class="brand-name">PhishGuard <span>AI</span></span>
+            </a>
+
+            <div class="navbar-tools">
+                <div class="status">
+                    <span class="status-dot"></span>
+                    <span>AI Security System</span>
+                </div>
+
+                <div class="auth-actions" id="authActions">
+                    <button type="button" class="auth-nav-btn" id="openLoginBtn">Login</button>
+                    <button type="button" class="auth-nav-btn auth-register-btn" id="openRegisterBtn">Register</button>
+                </div>
+
+                <div class="auth-profile-wrapper" id="authUserArea" hidden>
+                    <button class="auth-profile-button" id="authProfileButton"
+                        type="button" aria-label="Open profile menu" aria-expanded="false">
+                        <span class="auth-avatar" id="authAvatar">U</span>
+                        <span class="auth-profile-arrow">&#9662;</span>
+                    </button>
+
+                    <div class="auth-profile-dropdown" id="authProfileDropdown" hidden>
+                        <div class="auth-profile-header">
+                            <div class="auth-avatar auth-dropdown-avatar" id="authDropdownAvatar">U</div>
+                            <div class="auth-profile-details">
+                                <strong id="authDropdownName">User</strong>
+                                <span id="authDropdownEmail"></span>
+                            </div>
+                        </div>
+                        <div class="auth-profile-divider"></div>
+                        <a href="#dashboard" class="auth-dropdown-link">My Profile</a>
+                        <a href="#dashboard" class="auth-dropdown-link">Dashboard</a>
+                        <a href="#about" class="auth-dropdown-link">Account Settings</a>
+                        <div class="auth-profile-divider"></div>
+                        <button type="button" class="auth-dropdown-logout" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar-nav" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#scan-history">Scan History</a>
+
+            <div class="nav-dropdown">
+                <button type="button" class="nav-dropdown-toggle"
+                    aria-haspopup="true" aria-expanded="false">
+                    Security Tools <span class="nav-dropdown-arrow">&#9662;</span>
+                </button>
+
+                <div class="nav-dropdown-menu">
+                    <a href="#analyzer">Email Analyzer</a>
+                    <a href="#url-scanner">URL Scanner</a>
+                    <a href="#header-analyzer">Header Analyzer</a>
+                    <a href="#qr-scanner">QR Scanner</a>
+                </div>
+            </div>
+
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="badge">🧠 DEEP LEARNING POWERED SECURITY</div>
+
+                <h1>
+                    Detect Phishing.<br>
+                    <span>Protect Your Identity.</span>
+                </h1>
+
+                <p>
+                    Analyze suspicious emails using deep learning and
+                    Natural Language Processing. Identify suspicious
+                    messages, phishing indicators and psychological
+                    urgency manipulation.
+                </p>
+
+                <a href="#analyzer" class="primary-btn">
+                    Analyze an Email →
+                </a>
+
+                <div class="hero-stats">
+                    <div>
+                        <h3>AI</h3>
+                        <p>Powered Detection</p>
+                    </div>
+
+                    <div>
+                        <h3>NLP</h3>
+                        <p>Text Analysis</p>
+                    </div>
+
+                    <div>
+                        <h3>24/7</h3>
+                        <p>Security Awareness</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="shield">
+                    <div class="scan-line"></div>
+                    <div class="shield-icon">🛡️</div>
+                    <h2>PHISHGUARD AI</h2>
+                    <p>Intelligent Email Protection</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACCESS -->
+
+        <section class="features-section" id="quick-access">
+
+            <div class="section-heading">
+                <span>QUICK NAVIGATION</span>
+                <h2>Security Command Center</h2>
+                <p>Access all PhishGuard AI security tools from one place.</p>
+            </div>
+
+            <div class="features-grid">
+
+                <a href="#analyzer" class="feature-card quick-access-card">
+                    <div class="feature-icon">📧</div>
+                    <h3>Email Analyzer</h3>
+                    <p>Analyze email messages using our BiLSTM deep learning model.</p>
+                    <span class="quick-access-link">Open Analyzer →</span>
+                </a>
+
+                <a href="#url-scanner" class="feature-card quick-access-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>URL Security Scanner</h3>
+                    <p>Inspect suspicious website links and identify potentially risky URL patterns.</p>
+                    <span class="quick-access-link">Scan a URL →</span>
+                </a>
+
+                <a href="#header-analyzer" class="feature-card quick-access-card">
+                    <div class="feature-icon">📨</div>
+                    <h3>Email Header Analyzer</h3>
+                    <p>Inspect sender addresses, Reply-To, Return-Path and supplied authentication results.</p>
+                    <span class="quick-access-link">Inspect Headers →</span>
+                </a>
+
+                <a href="#dashboard" class="feature-card quick-access-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Security Dashboard</h3>
+                    <p>Monitor message scans, suspicious messages and URL analysis statistics.</p>
+                    <span class="quick-access-link">View Dashboard →</span>
+                </a>
+
+                <a href="#scan-history" class="feature-card quick-access-card">
+                    <div class="feature-icon">📜</div>
+                    <h3>Scan History</h3>
+                    <p>Review previous email and URL scans, classifications and timestamps.</p>
+                    <span class="quick-access-link">View History →</span>
+                </a>
+
+                <a href="#qr-scanner" class="feature-card quick-access-card">
+                    <div class="feature-icon">📷</div>
+                    <h3>QR Code Phishing Scanner</h3>
+                    <p>Upload QR code images and inspect the links they contain.</p>
+                    <span class="quick-access-link">Open QR Scanner →</span>
+                    <span class="coming-soon-badge">NEW FEATURE</span>
+                </a>
+
+                <a href="#pdf-report" class="feature-card quick-access-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>PDF Security Report</h3>
+                    <p>Generate and download professional security reports containing your scan results.</p>
+                    <span class="quick-access-link">Generate Report →</span>
+                    <span class="coming-soon-badge">NEW FEATURE</span>
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- SECURITY DASHBOARD -->
+
+        <section class="dashboard-section" id="dashboard">
+
+            <div class="section-heading">
+                <span>SECURITY OVERVIEW</span>
+                <h2>Security Dashboard</h2>
+                <p>Monitor your message and URL security analysis activity.</p>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+                    <div class="dashboard-card-icon">📊</div>
+                    <p>Total Messages Scanned</p>
+                    <h3 id="totalMessages">0</h3>
+                    <span>Successful message analyses</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-card-icon">🚨</div>
+                    <p>Suspicious Messages</p>
+                    <h3 id="suspiciousMessages">0</h3>
+                    <span>Classified as spam / suspicious</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-card-icon">✅</div>
+                    <p>Legitimate Messages</p>
+                    <h3 id="legitimateMessages">0</h3>
+                    <span>Classified as legitimate</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-card-icon">🌐</div>
+                    <p>URLs Scanned</p>
+                    <h3 id="totalURLs">0</h3>
+                    <span>Successful URL analyses</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-card-icon">⚠️</div>
+                    <p>High-Risk URLs</p>
+                    <h3 id="highRiskURLs">0</h3>
+                    <span>URLs receiving High Risk rating</span>
+                </div>
+
+            </div>
+
+            <div class="dashboard-activity-card">
+
+                <div class="dashboard-activity-header">
+                    <div>
+                        <span>ACTIVITY MONITOR</span>
+                        <h3>Recent Security Activity</h3>
+                    </div>
+
+                    <button type="button" id="clearDashboardBtn"
+                        class="dashboard-clear-btn">
+                        Clear Statistics
+                    </button>
+                </div>
+
+                <div id="dashboardActivity">
+                    <div class="dashboard-empty">
+                        <div>📋</div>
+                        <h3>No Activity Yet</h3>
+                        <p>Your successful message and URL scans will appear here.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="dashboard-note">
+                Dashboard statistics are stored locally in this browser.
+            </p>
+
+        </section>
+
+
+        <!-- SCAN HISTORY -->
+
+        <section class="dashboard-section scan-history-section" id="scan-history">
+
+            <div class="section-heading">
+                <span>SECURITY RECORDS</span>
+                <h2>Scan History</h2>
+                <p>Review your previous email and URL security analyses.</p>
+            </div>
+
+            <div class="dashboard-activity-card scan-history-card">
+
+                <div class="dashboard-activity-header">
+                    <div>
+                        <span>ANALYSIS HISTORY</span>
+                        <h3>Previous Security Scans</h3>
+                    </div>
+
+                    <button type="button" id="clearHistoryBtn"
+                        class="dashboard-clear-btn">
+                        Clear History
+                    </button>
+                </div>
+
+                <div class="history-filters">
+                    <button type="button" class="history-filter active"
+                        data-history-filter="all">All Scans</button>
+
+                    <button type="button" class="history-filter"
+                        data-history-filter="email">📧 Email Scans</button>
+
+                    <button type="button" class="history-filter"
+                        data-history-filter="url">🌐 URL Scans</button>
+                </div>
+
+                <div id="scanHistoryList">
+                    <div class="dashboard-empty">
+                        <div>🕘</div>
+                        <h3>No Scan History Yet</h3>
+                        <p>Your successful email and URL scans will appear here.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="dashboard-note">
+                Scan history is stored locally in this browser.
+            </p>
+
+        </section>
+
+
+        <!-- ACADEMIC PROJECT -->
+
+        <section class="academic-project" id="academic-project">
+
+            <div class="academic-card">
+                <span class="academic-label">ACADEMIC MINI PROJECT</span>
+
+                <h2>
+                    Deep Learning-Based Phishing Email Detection and
+                    Psychological Urgency Manipulation Tone Classifier
+                </h2>
+
+                <div class="academic-divider"></div>
+
+                <p class="domain-heading">PROJECT DOMAIN</p>
+
+                <p class="domain-name">
+                    Trust, Safety &amp; Adversarial Natural Language Processing
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- EMAIL ANALYZER -->
+
+        <section class="analyzer-section" id="analyzer">
+
+            <div class="section-heading">
+                <span>EMAIL SECURITY ANALYZER</span>
+                <h2>Analyze Your Email</h2>
+                <p>Paste an email message below to check for suspicious content.</p>
+            </div>
+
+            <div class="analyzer-card">
+
+                <label for="emailText">Email Message</label>
+
+                <textarea id="emailText"
+                    placeholder="Paste your suspicious email or message here..."></textarea>
+
+                <div class="analyzer-footer">
+                    <span>🔒 Your message is analyzed for security risks.</span>
+
+                    <button id="analyzeBtn" class="analyze-btn">
+                        Analyze Email →
+                    </button>
+                </div>
+
+                <div id="result" class="result-box">
+                    <div class="result-placeholder">
+                        <div class="result-icon">🔍</div>
+                        <h3>Waiting for Analysis</h3>
+                        <p>Your email analysis results will appear here.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- URL SCANNER -->
+
+        <section class="analyzer-section url-scanner-section" id="url-scanner">
+
+            <div class="section-heading">
+                <span>URL SECURITY SCANNER</span>
+                <h2>Check a Suspicious Link</h2>
+                <p>Analyze a website URL for suspicious patterns and potential phishing indicators.</p>
+            </div>
+
+            <div class="analyzer-card url-scanner-card">
+
+                <label for="urlInput">Website URL</label>
+
+                <input type="text" id="urlInput"
+                    placeholder="Example: https://example.com"
+                    autocomplete="url" spellcheck="false">
+
+                <div class="analyzer-footer">
+                    <span>🔒 URL analysis uses local security rules.</span>
+
+                    <button id="scanUrlBtn" class="analyze-btn">
+                        Scan URL →
+                    </button>
+                </div>
+
+                <div id="urlResult" class="result-box">
+                    <div class="result-placeholder">
+                        <div class="result-icon">🌐</div>
+                        <h3>Waiting for URL Scan</h3>
+                        <p>Enter a website URL to view its security analysis.</p>
+                    </div>
+                </div>
+
+                <p class="url-disclaimer">
+                    This scanner checks URL patterns using rule-based analysis.
+                    It does not verify live website reputation, redirects or website
+                    content. A low-risk result does not guarantee that a website is safe.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- EMAIL HEADER ANALYZER -->
+
+        <section class="analyzer-section header-analyzer-section"
+            id="header-analyzer">
+
+            <div class="section-heading">
+                <span>EMAIL HEADER INSPECTION</span>
+                <h2>Email Header Analyzer</h2>
+                <p>
+                    Inspect sender information, Reply-To addresses,
+                    Return-Path and available email authentication results.
+                </p>
+            </div>
+
+            <div class="analyzer-card header-analyzer-card">
+
+                <label for="headerInput">Raw Email Headers</label>
+
+                <textarea id="headerInput" class="header-textarea"
+                    placeholder="Paste your complete email headers here..."
+                    spellcheck="false"></textarea>
+
+                <div class="analyzer-footer">
+                    <span>🔍 Header inspection uses the text you provide.</span>
+
+                    <button type="button" id="analyzeHeaderBtn"
+                        class="analyze-btn">
+                        Analyze Headers →
+                    </button>
+                </div>
+
+                <div id="headerResult" class="result-box">
+                    <div class="result-placeholder">
+                        <div class="result-icon">📨</div>
+                        <h3>Waiting for Header Analysis</h3>
+                        <p>Paste raw email headers to inspect sender information and authentication results.</p>
+                    </div>
+                </div>
+
+                <p class="header-disclaimer">
+                    This tool parses the supplied header text. It does not
+                    independently verify SPF, DKIM, DMARC, DNS records or sender identity.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- QR CODE SCANNER -->
+
+        <section class="analyzer-section qr-scanner-section" id="qr-scanner">
+
+            <div class="section-heading">
+                <span>QR CODE SECURITY SCANNER</span>
+                <h2>QR Code Phishing Scanner</h2>
+                <p>
+                    Upload a QR code image to extract its embedded URL
+                    and inspect it for potential phishing indicators.
+                </p>
+            </div>
+
+            <div class="analyzer-card qr-scanner-card">
+
+                <div class="qr-upload-area">
+                    <div class="qr-upload-icon">📷</div>
+                    <h3>Upload Your QR Code</h3>
+                    <p>Select a QR code image from your device.</p>
+
+                    <label for="qrImageInput" class="analyze-btn qr-upload-btn">
+                        Choose QR Image
+                    </label>
+
+                    <input type="file" id="qrImageInput"
+                        accept="image/png,image/jpeg,image/jpg,image/webp" hidden>
+
+                    <p class="qr-file-info">
+                        Supported formats: PNG, JPG, JPEG and WEBP
+                    </p>
+                </div>
+
+                <div id="qrPreviewContainer"
+                    class="qr-preview-container" hidden>
+
+                    <h3>Selected QR Code</h3>
+
+                    <img id="qrPreview" src=""
+                        alt="Selected QR Code Preview">
+
+                    <p id="qrFileName"></p>
+                </div>
+
+                <div class="analyzer-footer qr-scan-footer">
+                    <span>🔒 QR image processing happens in your browser.</span>
+
+                    <button type="button" id="scanQrBtn"
+                        class="analyze-btn" disabled>
+                        Scan QR Code →
+                    </button>
+                </div>
+
+                <div id="qrResult" class="result-box">
+                    <div class="result-placeholder">
+                        <div class="result-icon">🔍</div>
+                        <h3>Waiting for QR Scan</h3>
+                        <p>Upload a QR code image to begin security analysis.</p>
+                    </div>
+                </div>
+
+                <p class="url-disclaimer">
+                    QR scanning extracts the embedded content and checks
+                    extracted URLs using our rule-based URL scanner.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- PDF SECURITY REPORT GENERATOR -->
+
+        <section class="analyzer-section" id="pdf-report">
+
+            <div class="section-heading">
+                <span>SECURITY DOCUMENTATION</span>
+                <h2>PDF Security Report Generator</h2>
+                <p>
+                    Generate a downloadable security report containing
+                    your PhishGuard AI scan history and analysis results.
+                </p>
+            </div>
+
+            <div class="analyzer-card">
+
+                <div class="feature-icon">📄</div>
+
+                <h3>Generate Security Report</h3>
+
+                <p>
+                    Create a professional PDF document containing
+                    your email scans, URL scans, risk classifications
+                    and scan timestamps.
+                </p>
+
+                <div class="analyzer-footer">
+                    <span>🔒 Report generated in your browser.</span>
+
+                    <button type="button" id="generatePdfBtn"
+                        class="analyze-btn">
+                        Generate PDF Report →
+                    </button>
+                </div>
+
+                <div id="pdfReportResult" class="result-box">
+                    <div class="result-placeholder">
+                        <div class="result-icon">📑</div>
+                        <h3>Ready to Generate</h3>
+                        <p>Your security report will appear here.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- FEATURES / ABOUT -->
+
+        <section class="features-section" id="about">
+
+            <div class="section-heading">
+                <span>OUR TECHNOLOGY</span>
+                <h2>Intelligent Security Features</h2>
+                <p>Multiple layers of analysis to identify suspicious messages and links.</p>
+            </div>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Deep Learning Detection</h3>
+                    <p>Uses a trained BiLSTM model to classify email messages as spam/suspicious or legitimate.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Psychological Analysis</h3>
+                    <p>Identifies urgency, fear, pressure and manipulation language using keyword rules.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔎</div>
+                    <h3>Suspicious Phrase Detection</h3>
+                    <p>Highlights potentially dangerous words and suspicious expressions.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>URL Security Scanner</h3>
+                    <p>Examines website URLs for suspicious domain patterns and potentially deceptive structures.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📨</div>
+                    <h3>Email Header Analyzer</h3>
+                    <p>Inspects sender-related headers, domain differences and supplied authentication results.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📷</div>
+                    <h3>QR Code Phishing Scanner</h3>
+                    <p>Extracts QR code content and checks embedded website links using our URL scanner.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h3>🛡️ PhishGuard AI</h3>
+
+        <p>
+            Deep Learning-Based Phishing Email Detection and
+            Psychological Urgency Manipulation Tone Classifier
+        </p>
+
+        <p class="copyright">
+            © 2026 PhishGuard AI. Academic Mini Project.
+        </p>
+    </footer>
+
+
+    <!-- AUTHENTICATION MODAL -->
+
+    <div class="auth-modal" id="authModal" hidden>
+        <div class="auth-modal-backdrop" id="authBackdrop"></div>
+        <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+            <button type="button" class="auth-close-btn" id="closeAuthBtn" aria-label="Close">&times;</button>
+
+            <div class="auth-modal-heading">
+                <h2 id="authModalTitle">Welcome to PhishGuard AI</h2>
+                <p id="authModalSubtitle">Sign in to your account</p>
+            </div>
+
+            <form id="authForm">
+                <div class="auth-field" id="authNameGroup" hidden>
+                    <label for="authName">Full Name</label>
+                    <input type="text" id="authName" maxlength="80" autocomplete="name">
+                </div>
+
+                <div class="auth-field">
+                    <label for="authEmail">Email Address</label>
+                    <input type="email" id="authEmail" maxlength="254" autocomplete="email" required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" minlength="8" autocomplete="current-password" required>
+                </div>
+
+                <p class="auth-message" id="authMessage" role="alert"></p>
+
+                <button type="submit" class="auth-submit-btn" id="authSubmitBtn">Login</button>
+            </form>
+
+            <p class="auth-switch-text" id="authSwitchText">
+                Don't have an account?
+                <button type="button" id="switchAuthMode">Register</button>
+            </p>
+        </div>
+    </div>
+
+
+    <!-- PHISHGUARD AI CHAT ASSISTANT -->
+
+    <div class="phish-chat-widget" id="phishChatWidget">
+
+        <div class="phish-ai-robot" id="phishAiRobot" aria-label="Chat with AI">
+            <div class="phish-ai-robot-bubble">Chat with AI</div>
+            <div class="phish-ai-robot-character">
+                <svg viewBox="0 0 100 100" role="img" aria-hidden="true">
+                    <ellipse cx="50" cy="91" rx="29" ry="6" fill="#38bdf8" opacity=".2"/>
+                    <rect x="19" y="20" width="62" height="58" rx="22" fill="#172554" stroke="#38bdf8" stroke-width="3"/>
+                    <path d="M50 9V20 M43 9H57" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="50" cy="8" r="5" fill="#22d3ee"/>
+                    <rect x="29" y="35" width="42" height="25" rx="12" fill="#071426"/>
+                    <ellipse class="phish-ai-robot-eye" cx="40" cy="47" rx="4" ry="6" fill="#67e8f9"/>
+                    <ellipse class="phish-ai-robot-eye" cx="60" cy="47" rx="4" ry="6" fill="#67e8f9"/>
+                    <path d="M42 68Q50 74 58 68" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M19 44H11V59H19 M81 44H89V59H81" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+
+        <button class="phish-chat-launcher" id="phishChatLauncher"
+            type="button" aria-label="Open PhishGuard AI Assistant">
+            <span class="phish-chat-launcher-icon">&#128172;</span>
+            <span class="phish-chat-launcher-status"></span>
+        </button>
+
+        <section class="phish-chat-panel" id="phishChatPanel"
+            role="dialog" aria-label="PhishGuard AI Assistant" aria-modal="false" hidden>
+
+            <div class="phish-chat-header">
+                <div class="phish-chat-brand">
+                    <div class="phish-chat-brand-icon">&#128737;</div>
+                    <div>
+                        <h3>PhishGuard <span>AI</span></h3>
+                        <p><span class="phish-chat-online-dot"></span> Cybersecurity Assistant</p>
+                    </div>
+                </div>
+
+                <div class="phish-chat-controls">
+                    <button type="button" id="phishChatMinimize"
+                        aria-label="Minimize chat">&#8722;</button>
+                    <button type="button" id="phishChatClose"
+                        aria-label="Close chat">&times;</button>
+                </div>
+            </div>
+
+            <div class="phish-chat-welcome" id="phishChatWelcome">
+                <div class="phish-chat-welcome-icon">&#128737;</div>
+                <h3>How can I help you?</h3>
+                <p>Ask me about phishing, suspicious links, email security or online threats.</p>
+
+                <div class="phish-chat-suggestions">
+                    <button type="button" data-chat-prompt="What is phishing and how can I identify it?">
+                        <span>&#128274;</span> Identify phishing
+                    </button>
+                    <button type="button" data-chat-prompt="How can I identify a suspicious URL?">
+                        <span>&#128279;</span> Check suspicious URLs
+                    </button>
+                    <button type="button" data-chat-prompt="Give me five important cybersecurity safety tips.">
+                        <span>&#128737;</span> Security tips
+                    </button>
+                </div>
+            </div>
+
+            <div class="phish-chat-messages" id="phishChatMessages"
+                aria-live="polite" aria-label="Chat messages"></div>
+
+            <div class="phish-chat-typing" id="phishChatTyping" hidden>
+                <span></span><span></span><span></span>
+                <small>PhishGuard AI is thinking...</small>
+            </div>
+
+            <form class="phish-chat-input-area" id="phishChatForm">
+                <textarea id="phishChatInput" rows="1" maxlength="4000"
+                    placeholder="Ask anything about cybersecurity..."
+                    aria-label="Type your message"></textarea>
+
+                <button type="submit" id="phishChatSend"
+                    aria-label="Send message" disabled>&#10148;</button>
+            </form>
+
+            <div class="phish-chat-footer">
+                AI-generated responses may not always be accurate. Verify critical information.
+            </div>
+
+        </section>
+    </div>
+
+    <!-- QR CODE DECODING LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+    <!-- PDF GENERATION LIBRARY -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+
+    <script src="js/config.js"></script>
+<script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chat.js"></script>
+
+</body>
+</html>

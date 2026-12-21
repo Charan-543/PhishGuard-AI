@@ -1,0 +1,53 @@
+﻿.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+*.log
+*.tmp
+
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db
+
+# PhishGuard AI deployment exclusions
+backend/dataset/
+backend/models/*.keras
+!backend/models/best_phishing_model_repaired.keras
+# Local recovery backups (keep on laptop, exclude from GitHub)
+backup_before_auth/
+.gitignore.backup_*
+# Local backend backups and development scripts
+backend/*before*
+backend/*backup*
+backend/check_model_vocab.py
+backend/evaluate_*.py
+backend/prepare_dataset.py
+backend/test_*.py
+backend/train_*.py
+backend/training_log.txt
+backend/requirements.backup_*.txt
+
+# Model evaluation outputs (not needed by the running API)
+backend/models/*.json
+backend/models/*.csv
+
+# Local frontend backups
+frontend/**/*.backup*
+frontend/**/*.bak
+frontend/**/*before*
+frontend/**/*backup*
+frontend/**/*_before*
+frontend/**/*_backup*
+
+# Backend route backups
+backend/routes/*before*
+
+# Duplicate background image copies
+frontend/images/PhishGuard-Background-Images/
