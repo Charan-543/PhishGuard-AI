@@ -25,12 +25,14 @@
 
     function openChat() {
         panel.hidden = false;
+        document.getElementById("phishAiRobot").hidden = true;
         launcher.setAttribute("aria-expanded", "true");
         input.focus();
     }
 
     function closeChat() {
         panel.hidden = true;
+        document.getElementById("phishAiRobot").hidden = false;
         launcher.setAttribute("aria-expanded", "false");
     }
 

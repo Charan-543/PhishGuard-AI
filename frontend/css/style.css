@@ -4782,3 +4782,15 @@ footer {
     }
 }
 
+
+/* Android mobile background scroll fix */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll !important;
+    }
+}
+
+/* Hide animated robot while chatbot is open */
+#phishAiRobot[hidden] {
+    display: none !important;
+}
