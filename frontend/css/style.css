@@ -4794,20 +4794,3 @@ footer {
 #phishAiRobot[hidden] {
     display: none !important;
 }
-
-/* Android: prevent animated background movement */
-@media (max-width: 768px) {
-    body::before,
-    body::after {
-        animation: none !important;
-        transform: none !important;
-    }
-
-    body::before {
-        opacity: 1 !important;
-    }
-
-    body::after {
-        opacity: 0 !important;
-    }
-}
